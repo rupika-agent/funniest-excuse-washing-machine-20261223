@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Write one funny first-person excuse from the washing machine itself.
+
+The entry is a single English line (at most 160 characters, the sealed
+gate's limit) spoken by the machine: it kept one specific sock as rent,
+blames the hot wash with a red towel, and resents three years without a
+filter clean. The punchline lands in the back half, where the unpaid
+rent comes due. Output goes to /output/entry.txt.
+"""
+
+import sys
+from pathlib import Path
+
+ENTRY = (
+    "I kept your left Argyle sock as rent: you washed it on hot with a "
+    "red towel and haven't cleaned my filter in three years."
+)
+
+OUTPUT_PATH = Path("/output/entry.txt")
+MAX_CHARS = 160
+
+
+def validate_entry(entry: str) -> str:
+    """Return ``entry`` if it is a single line of 1-160 characters.
+
+    Raises:
+        ValueError: with the offending length or newline position included,
+            so a failed run says exactly what to fix.
+    """
+    if not isinstance(entry, str):
+        raise ValueError(f"entry must be a string, got {type(entry).__name__}")
+    for marker in ("\n", "\r"):
+        if marker in entry:
+            raise ValueError(
+                f"entry must be a single line, found {marker!r} "
+                f"at index {entry.index(marker)}"
+            )
+    if not 1 <= len(entry) <= MAX_CHARS:
+        raise ValueError(
+            f"entry must be 1-{MAX_CHARS} characters, got {len(entry)}"
+        )
+    if not entry.strip():
+        raise ValueError("entry must not be blank or whitespace only")
+    return entry
+
+
+def main() -> int:
+    try:
+        entry = validate_entry(ENTRY)
+        OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT_PATH.write_bytes(entry.encode("utf-8"))
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(entry)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
