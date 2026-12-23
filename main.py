@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Write one funny first-person excuse from the washing machine itself.
+"""Write the washing machine's own funny one-line excuse.
 
-The entry is a single English line (at most 160 characters, the sealed
-gate's limit) spoken by the machine: it kept one specific sock as rent,
-blames the hot wash with a red towel, and resents three years without a
-filter clean. The punchline lands in the back half, where the unpaid
-rent comes due. Output goes to /output/entry.txt.
+The entry is one English line, at most 160 characters, in the machine's
+own first-person voice. It kept one particular sock as rent, blames a
+hot wash run with a red towel, and resents three years without a filter
+clean. The joke lands in the back half, where the unpaid rent comes due.
+The program validates the line and writes it to /output/entry.txt.
 """
 
 import sys
