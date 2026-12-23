@@ -7,8 +7,9 @@ hot wash run with a red towel, and resents three years without a filter
 clean. The joke lands in the back half, where the unpaid rent comes due.
 The program validates the line and writes it to /output/entry.txt.
 The program takes no arguments. It builds the line, checks it is a
-single line of at most 160 characters, writes it with a trailing
-newline to /output/entry.txt, prints the same line to stdout, and
+single line of at most 160 characters, writes those characters to
+/output/entry.txt with no trailing newline, prints the same line to
+stdout, and
 exits 0. Nothing else is written; the entry file holds exactly one
 line, the machine's own excuse, ready for the sealed gate to read.
 """
